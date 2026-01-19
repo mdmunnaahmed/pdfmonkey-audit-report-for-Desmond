@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Assessment Report</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        line-height: 1.8;
+        color: #1a1a1a;
+        background: #fafafa;
+      }
+
+      .page-wrapper {
+        max-width: 210mm;
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .top-stripe {
+        height: 12px;
+        background: linear-gradient(90deg, #c7a17a 0%, #8b6f47 50%, #c7a17a 100%);
+      }
+
+      .letterhead {
+        padding: 40px 50px 30px;
+        background: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .logo-section {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .company-logo {
+        width: 180px;
+        height: auto;
+        max-height: 60px;
+        object-fit: contain;
+        margin-bottom: 12px;
+      }
+
+      .company-tagline {
+        font-size: 11px;
+        color: #666;
+        font-style: italic;
+        margin-top: 8px;
+      }
+
+      .contact-info {
+        text-align: right;
+        font-size: 10px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .contact-info div {
+        margin-bottom: 3px;
+      }
+
+      .document-title-section {
+        background: linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 100%);
+        padding: 50px 50px;
+        color: white;
+        text-align: center;
+      }
+
+      .doc-type {
+        font-size: 13px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-bottom: 15px;
+        font-weight: 300;
+      }
+
+      .doc-title {
+        font-size: 42px;
+        font-weight: normal;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+      }
+
+      .doc-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+        font-weight: 300;
+      }
+
+      .content-area {
+        padding: 50px;
+      }
+
+      .info-table {
+        width: 100%;
+        margin-bottom: 40px;
+        border-collapse: collapse;
+      }
+
+      .info-table tr {
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .info-table td {
+        padding: 16px 20px;
+        font-size: 13px;
+      }
+
+      .info-table td:first-child {
+        width: 35%;
+        font-weight: bold;
+        color: #8b6f47;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+
+      .info-table td:last-child {
+        color: #2c2c2c;
+        font-size: 14px;
+      }
+
+      .divider-line {
+        height: 2px;
+        background: linear-gradient(90deg, transparent 0%, #c7a17a 50%, transparent 100%);
+        margin: 40px 0;
+      }
+
+      .chapter-heading {
+        font-size: 26px;
+        color: #2c2c2c;
+        margin: 50px 0 25px 0;
+        font-weight: normal;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        padding-left: 25px;
+      }
+
+      .chapter-heading::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 40px;
+        background: #c7a17a;
+      }
+
+      .overview-panel {
+        background: #f9f6f2;
+        border: 2px solid #c7a17a;
+        padding: 35px;
+        margin: 30px 0;
+        font-size: 14px;
+        line-height: 2;
+        text-align: justify;
+      }
+
+      .stats-row {
+        display: flex;
+        justify-content: space-around;
+        margin: 40px 0;
+        gap: 30px;
+      }
+
+      .stat-column {
+        flex: 1;
+        text-align: center;
+        padding: 30px 20px;
+        background: white;
+        border: 3px solid #2c2c2c;
+        position: relative;
+      }
+
+      .stat-column::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        width: 100%;
+        height: 100%;
+        border: 3px solid #c7a17a;
+        z-index: -1;
+      }
+
+      .stat-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #8b6f47;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .stat-figure {
+        font-size: 48px;
+        color: #2c2c2c;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .observations-list {
+        list-style: none;
+        margin: 30px 0;
+      }
+
+      .observation-item {
+        margin-bottom: 35px;
+        padding-left: 50px;
+        position: relative;
+      }
+
+      .obs-number {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 38px;
+        height: 38px;
+        background: #2c2c2c;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .obs-header {
+        font-size: 18px;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+        font-weight: bold;
+      }
+
+      .obs-description {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.9;
+        margin-bottom: 15px;
+      }
+
+      .severity-tag {
+        display: inline-block;
+        padding: 6px 18px;
+        font-size: 10px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 2px solid;
+        margin-top: 10px;
+      }
+
+      .severity-urgent {
+        color: #8b0000;
+        border-color: #8b0000;
+        background: #fff5f5;
+      }
+
+      .severity-important {
+        color: #d97706;
+        border-color: #d97706;
+        background: #fffbeb;
+      }
+
+      .severity-advisory {
+        color: #059669;
+        border-color: #059669;
+        background: #f0fdf4;
+      }
+
+      .data-grid {
+        margin: 30px 0;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 12px;
+      }
+
+      .data-grid thead tr {
+        background: #2c2c2c;
+        color: white;
+      }
+
+      .data-grid th {
+        padding: 18px 15px;
+        text-align: left;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 10px;
+        border-right: 1px solid #4a4a4a;
+      }
+
+      .data-grid th:last-child {
+        border-right: none;
+      }
+
+      .data-grid tbody tr {
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .data-grid tbody tr:nth-child(even) {
+        background: #fafafa;
+      }
+
+      .data-grid td {
+        padding: 16px 15px;
+        color: #2c2c2c;
+      }
+
+      .impact-amount {
+        font-weight: bold;
+        color: #8b0000;
+        font-family: "Courier New", monospace;
+      }
+
+      .recommendation-block {
+        background: #2c2c2c;
+        color: white;
+        padding: 30px;
+        margin: 25px 0;
+        border-left: 8px solid #c7a17a;
+      }
+
+      .rec-heading {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+        color: #c7a17a;
+      }
+
+      .rec-content {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .timeline-container {
+        margin: 35px 0;
+        padding: 30px;
+        background: #f9f6f2;
+      }
+
+      .timeline-title {
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        color: #8b6f47;
+        font-weight: bold;
+      }
+
+      .timeline-item {
+        display: flex;
+        margin-bottom: 20px;
+        align-items: center;
+      }
+
+      .timeline-date {
+        width: 140px;
+        font-weight: bold;
+        font-size: 12px;
+        color: #2c2c2c;
+      }
+
+      .timeline-bar {
+        flex: 1;
+        height: 3px;
+        background: #c7a17a;
+        margin: 0 15px;
+      }
+
+      .timeline-desc {
+        flex: 2;
+        font-size: 12px;
+        color: #555;
+      }
+
+      .closing-statement {
+        margin: 50px 0 40px 0;
+        padding: 40px;
+        background: linear-gradient(135deg, #f9f6f2 0%, #ffffff 100%);
+        border-top: 4px solid #c7a17a;
+        border-bottom: 4px solid #c7a17a;
+        font-size: 14px;
+        line-height: 2;
+        text-align: justify;
+      }
+
+      .authorization-area {
+        margin: 60px 0 40px 0;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .signatory {
+        width: 45%;
+      }
+
+      .signature-space {
+        height: 70px;
+        border-bottom: 2px solid #2c2c2c;
+        margin-bottom: 12px;
+      }
+
+      .signatory-name {
+        font-size: 15px;
+        font-weight: bold;
+        color: #2c2c2c;
+        margin-bottom: 5px;
+      }
+
+      .signatory-credentials {
+        font-size: 11px;
+        color: #666;
+        font-style: italic;
+      }
+
+      .signatory-position {
+        font-size: 12px;
+        color: #8b6f47;
+        margin-top: 5px;
+      }
+
+      .document-footer {
+        background: #2c2c2c;
+        color: white;
+        padding: 30px 50px;
+        font-size: 10px;
+        line-height: 1.8;
+      }
+
+      .footer-content {
+        text-align: center;
+        opacity: 0.9;
+      }
+
+      .footer-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+        margin: 15px 0;
+      }
+
+      .page-indicator {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 11px;
+        color: #c7a17a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="top-stripe"></div>
+
+      <!-- Letterhead -->
+      <div class="letterhead">
+        <div class="logo-section">
+          <svg width="146" height="33" viewBox="0 0 146 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0.37 10.463V4.728H14.578V10.463H10.619V29H4.329V10.463H0.37ZM23.802 4.728V14.015H27.539V4.728H33.829V29H27.539V19.75H23.802V29H17.512V4.728H23.802ZM51.4049 4.728V10.463H43.7459V14.015H50.6649V19.75H43.7459V23.265H51.4049V29H37.4559V4.728H51.4049ZM78.1995 16.716C80.0988 17.752 81.0485 19.454 81.0485 21.822V22.562C81.0485 24.5847 80.3825 26.1633 79.0505 27.298C77.7432 28.4327 75.9302 29 73.6115 29H64.8055V4.728H73.1675C75.4862 4.728 77.2992 5.29533 78.6065 6.43C79.9138 7.56467 80.5675 9.11867 80.5675 11.092V11.832C80.5675 14.0027 79.7782 15.6307 78.1995 16.716ZM71.0955 10.278V14.126H72.4275C73.0688 14.126 73.5375 14.0027 73.8335 13.756C74.1295 13.4847 74.2775 13.0653 74.2775 12.498V11.869C74.2775 10.8083 73.6608 10.278 72.4275 10.278H71.0955ZM74.7215 21.193C74.7215 20.1323 74.1048 19.602 72.8715 19.602H71.0955V23.45H72.8715C73.5128 23.45 73.9815 23.3267 74.2775 23.08C74.5735 22.8087 74.7215 22.3893 74.7215 21.822V21.193ZM98.1202 4.728V10.463H90.4612V14.015H97.3802V19.75H90.4612V23.265H98.1202V29H84.1712V4.728H98.1202ZM107.804 4.728V23.265H115.463V29H101.514V4.728H107.804ZM124.676 4.728V23.265H132.335V29H118.386V4.728H124.676ZM139.909 29.481C138.849 29.481 137.973 29.148 137.282 28.482C136.616 27.7913 136.283 26.9157 136.283 25.855C136.283 24.7697 136.616 23.894 137.282 23.228C137.973 22.562 138.849 22.229 139.909 22.229C140.995 22.229 141.87 22.562 142.536 23.228C143.202 23.894 143.535 24.7697 143.535 25.855C143.535 26.9403 143.202 27.816 142.536 28.482C141.87 29.148 140.995 29.481 139.909 29.481Z"
+              fill="#8b6f47"
+            />
+          </svg>
+          <div class="company-tagline">Excellence in Assurance & Advisory</div>
+        </div>
+        <div class="contact-info">
+          <div><strong>Sterling Audit Partners LLP</strong></div>
+          <div>1450 Broadway, 28th Floor</div>
+          <div>New York, NY 10018</div>
+          <div>Tel: (212) 555-8900 | Fax: (212) 555-8901</div>
+          <div>info@sterlingaudit.com</div>
+        </div>
+      </div>
+
+      <!-- Title Section -->
+      <div class="document-title-section">
+        <div class="doc-type">Independent Audit Report</div>
+        <div class="doc-title">Comprehensive Assessment</div>
+        <div class="doc-subtitle">Financial Year Ended December 31, 2025</div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="content-area">
+        <!-- Client Information Table -->
+        <table class="info-table">
+          <tr>
+            <td>Entity Under Review</td>
+            <td>Horizon Manufacturing Group, Inc.</td>
+          </tr>
+          <tr>
+            <td>Engagement Reference</td>
+            <td>SAP-HMG-2025-Q4-017</td>
+          </tr>
+          <tr>
+            <td>Review Period</td>
+            <td>Twelve months ending December 31, 2025</td>
+          </tr>
+          <tr>
+            <td>Engagement Partner</td>
+            <td>Margaret E. Richardson, CPA, CGMA</td>
+          </tr>
+          <tr>
+            <td>Report Issuance Date</td>
+            <td>January 19, 2026</td>
+          </tr>
+          <tr>
+            <td>Scope of Work</td>
+            <td>Financial Statements, Internal Controls, Regulatory Compliance</td>
+          </tr>
+        </table>
+
+        <div class="divider-line"></div>
+
+        <!-- Executive Overview -->
+        <div class="chapter-heading">Executive Overview</div>
+
+        <div class="overview-panel">
+          We have completed our comprehensive audit examination of Horizon Manufacturing Group, Inc. for the fiscal year concluded on December 31, 2025. Our engagement encompassed a thorough review of financial reporting processes, assessment of internal control frameworks, and verification of compliance with applicable regulatory requirements. The examination was conducted in accordance with standards established by the American Institute of Certified Public Accountants and International
+          Standards on Auditing. Our procedures included substantive testing of account balances, analytical reviews of financial trends, and evaluation of management's accounting estimates and judgments.
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-row">
+          <div class="stat-column">
+            <div class="stat-title">Examined Transactions</div>
+            <div class="stat-figure">847</div>
+          </div>
+          <div class="stat-column">
+            <div class="stat-title">Identified Issues</div>
+            <div class="stat-figure">14</div>
+          </div>
+          <div class="stat-column">
+            <div class="stat-title">Material Adjustments</div>
+            <div class="stat-figure">3</div>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- Key Observations -->
+        <div class="chapter-heading">Principal Observations</div>
+
+        <ul class="observations-list">
+          <li class="observation-item">
+            <div class="obs-number">01</div>
+            <div class="obs-header">Revenue Recognition Methodology</div>
+            <div class="obs-description">Analysis of revenue transactions revealed inconsistencies in the application of revenue recognition principles for long-term construction contracts. The entity's current methodology does not fully align with ASC 606 requirements for identifying distinct performance obligations within bundled arrangements. This has resulted in premature revenue recognition totaling approximately $1.8 million during the fourth quarter.</div>
+            <span class="severity-tag severity-urgent">Urgent Remediation Required</span>
+          </li>
+
+          <li class="observation-item">
+            <div class="obs-number">02</div>
+            <div class="obs-header">Fixed Asset Depreciation Schedules</div>
+            <div class="obs-description">Examination of capital asset records identified discrepancies between depreciation schedules maintained in the fixed asset subledger and amounts recorded in the general ledger. Additionally, several high-value equipment acquisitions made in June 2025 were not placed in service for depreciation purposes until September, despite being operational from July. The net impact on depreciation expense is understated by $142,000.</div>
+            <span class="severity-tag severity-important">Important - Requires Attention</span>
+          </li>
+
+          <li class="observation-item">
+            <div class="obs-number">03</div>
+            <div class="obs-header">Accounts Receivable Aging Analysis</div>
+            <div class="obs-description">Review of receivables aging reports indicates that the allowance for doubtful accounts may require adjustment. Our analysis identified $340,000 in receivables outstanding beyond 120 days that have not been adequately reserved. Management's current provision methodology does not sufficiently consider historical collection patterns and current economic conditions affecting key customer segments.</div>
+            <span class="severity-tag severity-important">Important - Requires Attention</span>
+          </li>
+
+          <li class="observation-item">
+            <div class="obs-number">04</div>
+            <div class="obs-header">Inventory Valuation Procedures</div>
+            <div class="obs-description">Physical inventory observations conducted in December revealed satisfactory counting procedures. However, our testing identified certain slow-moving inventory items valued at lower of cost or market that may require write-down consideration. Management should implement enhanced inventory turnover monitoring to identify obsolescence risk on a timely basis.</div>
+            <span class="severity-tag severity-advisory">Advisory Notice</span>
+          </li>
+        </ul>
+
+        <div class="divider-line"></div>
+
+        <!-- Financial Impact Analysis -->
+        <div class="chapter-heading">Financial Impact Analysis</div>
+
+        <table class="data-grid">
+          <thead>
+            <tr>
+              <th>Account Classification</th>
+              <th>Nature of Adjustment</th>
+              <th>Debit/(Credit)</th>
+              <th>Financial Statement Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Revenue - Contract Sales</td>
+              <td>Defer premature recognition</td>
+              <td class="impact-amount">($1,800,000)</td>
+              <td>Income Statement - Revenue</td>
+            </tr>
+            <tr>
+              <td>Deferred Revenue</td>
+              <td>Establish liability</td>
+              <td class="impact-amount">$1,800,000</td>
+              <td>Balance Sheet - Liability</td>
+            </tr>
+            <tr>
+              <td>Depreciation Expense</td>
+              <td>Record unrecorded expense</td>
+              <td class="impact-amount">$142,000</td>
+              <td>Income Statement - Expense</td>
+            </tr>
+            <tr>
+              <td>Accumulated Depreciation</td>
+              <td>Increase accumulated amount</td>
+              <td class="impact-amount">($142,000)</td>
+              <td>Balance Sheet - Asset</td>
+            </tr>
+            <tr>
+              <td>Bad Debt Expense</td>
+              <td>Increase provision</td>
+              <td class="impact-amount">$340,000</td>
+              <td>Income Statement - Expense</td>
+            </tr>
+            <tr>
+              <td>Allowance for Doubtful Accounts</td>
+              <td>Enhance reserve</td>
+              <td class="impact-amount">($340,000)</td>
+              <td>Balance Sheet - Contra Asset</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="divider-line"></div>
+
+        <!-- Recommendations -->
+        <div class="chapter-heading">Management Recommendations</div>
+
+        <div class="recommendation-block">
+          <div class="rec-heading">Recommendation A - Revenue Recognition Framework</div>
+          <div class="rec-content">
+            Establish a comprehensive revenue recognition policy manual that explicitly addresses contract review procedures, performance obligation identification methodology, and transaction price allocation techniques. Implement quarterly revenue recognition training sessions for accounting personnel responsible for contract administration. Develop a contract review checklist requiring sign-off from both operations and accounting departments prior to customer billing.
+          </div>
+        </div>
+
+        <div class="recommendation-block">
+          <div class="rec-heading">Recommendation B - Fixed Asset Controls</div>
+          <div class="rec-content">Institute a formal asset capitalization and depreciation commencement protocol requiring completion of a standardized form documenting acquisition date, placement in service date, expected useful life, and depreciation method selection. Assign responsibility for monthly reconciliation between fixed asset subledger and general ledger to a designated accounting manager. Conduct quarterly physical verification of significant capital assets.</div>
+        </div>
+
+        <div class="recommendation-block">
+          <div class="rec-heading">Recommendation C - Credit Risk Management</div>
+          <div class="rec-content">
+            Revise the allowance for doubtful accounts estimation methodology to incorporate aging analysis, historical loss rates by customer segment, and forward-looking economic indicators. Implement monthly credit review meetings between sales, operations, and finance leadership to discuss account status and collection strategies for overdue balances. Consider establishing tiered credit approval limits based on customer payment history and financial strength assessment.
+          </div>
+        </div>
+
+        <!-- Implementation Timeline -->
+        <div class="timeline-container">
+          <div class="timeline-title">Proposed Implementation Timeline</div>
+          <div class="timeline-item">
+            <div class="timeline-date">February 15, 2026</div>
+            <div class="timeline-bar"></div>
+            <div class="timeline-desc">Revenue recognition policy manual completion and staff training</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">March 1, 2026</div>
+            <div class="timeline-bar"></div>
+            <div class="timeline-desc">Fixed asset control procedures implementation and reconciliation process</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">March 15, 2026</div>
+            <div class="timeline-bar"></div>
+            <div class="timeline-desc">Enhanced credit risk assessment model deployment</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">April 30, 2026</div>
+            <div class="timeline-bar"></div>
+            <div class="timeline-desc">Follow-up review to verify corrective action effectiveness</div>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- Conclusion -->
+        <div class="closing-statement">
+          Based upon our examination procedures and subject to the adjustments outlined in this report, we conclude that the financial statements of Horizon Manufacturing Group, Inc. present fairly, in all material respects, the financial position of the entity as of December 31, 2025. The identified control deficiencies, while requiring management attention, do not constitute pervasive weaknesses that would prevent the entity from maintaining reliable financial reporting. We appreciate the
+          cooperation and assistance provided by management and accounting personnel throughout this engagement. We remain available to discuss our findings and assist with implementation of recommended improvements.
+        </div>
+
+        <!-- Signatures -->
+        <div class="authorization-area">
+          <div class="signatory">
+            <div class="signature-space"></div>
+            <div class="signatory-name">Margaret E. Richardson</div>
+            <div class="signatory-credentials">CPA, CGMA, License #87453</div>
+            <div class="signatory-position">Engagement Partner</div>
+          </div>
+          <div class="signatory">
+            <div class="signature-space"></div>
+            <div class="signatory-name">Thomas J. Caldwell</div>
+            <div class="signatory-credentials">CPA, CIA, License #92168</div>
+            <div class="signatory-position">Quality Review Partner</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="document-footer">
+        <div class="footer-content">
+          <strong>CONFIDENTIAL & PRIVILEGED COMMUNICATION</strong>
+          <div class="footer-divider"></div>
+          This audit report contains confidential information intended exclusively for Horizon Manufacturing Group, Inc. Board of Directors and executive management. Unauthorized disclosure, distribution, or reproduction is strictly prohibited.
+          <div class="footer-divider"></div>
+          Sterling Audit Partners LLP | 1450 Broadway, 28th Floor, New York, NY 10018 | www.sterlingaudit.com
+        </div>
+        <div class="page-indicator">Document Page 1 of 3 | Engagement Reference: SAP-HMG-2025-Q4-017</div>
+      </div>
+    </div>
+  </body>
+</html>
